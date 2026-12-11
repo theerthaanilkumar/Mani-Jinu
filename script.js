@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jobin Paul Varghese & Amitha Kurian — Digital Wedding Card Interactions
+   Mani & Jinu — Digital Wedding Card Interactions
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -179,25 +179,25 @@ function initCalendarDownload() {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//JobinAndAmitha//WeddingInvitation//EN',
+      'PRODID:-//ManiAndJinu//WeddingInvitation//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      'UID:jobin-amitha-wedding-20261228@weddingcard',
-      'DTSTAMP:20261112T090000Z',
-      'DTSTART;VALUE=DATE:20261228',
-      'DTEND;VALUE=DATE:20261229',
-      'SUMMARY:Wedding of Jobin Paul Varghese & Amitha Kurian',
-      'LOCATION:St. George Jacobite Syrian Church, Mananthavady',
-      'DESCRIPTION:"Let all that you do be done in love." — 1 Corinthians 16:14. Ceremony from 9:30 AM.',
+      'UID:mani-jinu-wedding-20270124@weddingcard',
+      'DTSTAMP:20261211T090000Z',
+      'DTSTART:20270124T060000Z',
+      'DTEND:20270124T080000Z',
+      'SUMMARY:Wedding Ceremony of Mani & Jinu',
+      "LOCATION:St. Mary's Orthodox Cathedral, Mannookkunnu, Mulakulam (South), Diocese of Kandanad (West)",
+      'DESCRIPTION:"Let all that you do be done in love." — 1 Corinthians 16:14. Wedding Ceremony at 11:30 AM.',
       'END:VEVENT',
       'BEGIN:VEVENT',
-      'UID:jobin-amitha-reception-20261228@weddingcard',
-      'DTSTAMP:20261112T090000Z',
-      'DTSTART:20261228T063000Z',
-      'DTEND:20261228T103000Z',
-      'SUMMARY:Wedding Reception — Jobin Paul Varghese & Amitha Kurian',
-      'LOCATION:Parakkal Auditorium, Mythrinagar, Mananthavady',
-      'DESCRIPTION:Reception from 12:00 PM onwards.',
+      'UID:mani-jinu-reception-20270124@weddingcard',
+      'DTSTAMP:20261211T090000Z',
+      'DTSTART:20270124T080000Z',
+      'DTEND:20270124T120000Z',
+      'SUMMARY:Wedding Reception — Mani & Jinu',
+      'LOCATION:Marian Convention Centre, Thazhathupally, Kaduthuruthy, Kottayam',
+      'DESCRIPTION:Reception from 1:30 PM onwards.',
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -206,7 +206,7 @@ function initCalendarDownload() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Jobin-and-Amitha-Wedding-Dates.ics';
+    link.download = 'Mani-and-Jinu-Wedding-Dates.ics';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -217,8 +217,8 @@ function initCalendarDownload() {
 /* --------------------------------------------------------------------------
    5. Interactive RSVP Options & Google Sheets Integration
    -------------------------------------------------------------------------- */
-// Google Apps Script Web App URL for Sheet Integration:
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxmoX2geYzOX0a6TBQwFk5RQ30Tmy6WEeGNvmLzXKOODxU9kywXkTIXKayRrbYbURg/exec';
+// Google Apps Script Web App URL for Sheet Integration (paste your deployed /exec URL):
+const GOOGLE_SCRIPT_URL = '';
 
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
@@ -230,8 +230,8 @@ function initRsvpForm() {
   const submitBtn = document.getElementById('rsvp-submit-btn');
   const statusEl = document.getElementById('rsvp-status');
 
-  const STORAGE_NAME_KEY = 'jobin_amitha_rsvp_name';
-  const STORAGE_CHOICE_KEY = 'jobin_amitha_rsvp_choice';
+  const STORAGE_NAME_KEY = 'mani_jinu_rsvp_name';
+  const STORAGE_CHOICE_KEY = 'mani_jinu_rsvp_choice';
 
   const updateMessage = (value) => {
     if (!noteText) return;

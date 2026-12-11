@@ -1,12 +1,11 @@
 /**
  * ============================================================================
- * Jobin & Amitha — Wedding RSVP Google Apps Script
- * Google Sheet: https://docs.google.com/spreadsheets/d/1aoZ3qD4LypZYenxXsvIrFbnzktEVGGs0s3UhL0DgCbU/edit
+ * Mani & Jinu — Wedding RSVP Google Apps Script
+ * Paste your own Google Sheet URL & Sheet ID below before deploying.
  * ============================================================================
  * 
  * HOW TO SET UP (പൂർണ്ണ വിവരണം താഴെ):
- * 1. Open Google Sheet:
- *    https://docs.google.com/spreadsheets/d/1aoZ3qD4LypZYenxXsvIrFbnzktEVGGs0s3UhL0DgCbU/edit
+ * 1. Open or create your Google Sheet and copy its Sheet ID from the URL.
  * 
  * 2. In Sheet, Row 1 Column Headers (Column A, B, C):
  *    - Column A1: Timestamp
@@ -28,7 +27,7 @@
  * ============================================================================
  */
 
-const SHEET_ID = '1aoZ3qD4LypZYenxXsvIrFbnzktEVGGs0s3UhL0DgCbU';
+const SHEET_ID = 'YOUR_GOOGLE_SHEET_ID';
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -82,5 +81,5 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  return ContentService.createTextOutput('Jobin & Amitha Wedding RSVP Web App is live!').setMimeType(ContentService.MimeType.TEXT);
+  return ContentService.createTextOutput('Mani & Jinu Wedding RSVP Web App is live!').setMimeType(ContentService.MimeType.TEXT);
 }

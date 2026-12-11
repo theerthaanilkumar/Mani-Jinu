@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="40" y1="30" x2="280" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF4D0" />
+      <stop offset="35%" stop-color="#E7D18E" />
+      <stop offset="70%" stop-color="#F7ECC2" />
+      <stop offset="100%" stop-color="#CBB06A" />
+    </linearGradient>
+    <linearGradient id="arcTop" x1="40" y1="60" x2="280" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7D18E" stop-opacity="0" />
+      <stop offset="22%" stop-color="#F5E8B8" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#FCF4D0" stop-opacity="1" />
+      <stop offset="78%" stop-color="#F5E8B8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#E7D18E" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="arcBottom" x1="40" y1="260" x2="280" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7D18E" stop-opacity="0" />
+      <stop offset="22%" stop-color="#F5E8B8" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#FCF4D0" stop-opacity="1" />
+      <stop offset="78%" stop-color="#F5E8B8" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#E7D18E" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle top & bottom circular gold arcs matching original monogram -->
+  <path d="M 48 92 A 136 136 0 0 1 272 92" stroke="url(#arcTop)" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M 48 228 A 136 136 0 0 0 272 228" stroke="url(#arcBottom)" stroke-width="2.6" stroke-linecap="round" />
+
+  <!-- M & J in refined serif + delicate ampersand -->
+  <text x="98" y="206" text-anchor="middle" fill="url(#goldGrad)"
+    font-family="'Cormorant Garamond', 'Times New Roman', Georgia, serif"
+    font-size="132" font-weight="400" letter-spacing="-2">M</text>
+
+  <text x="166" y="182" text-anchor="middle" fill="url(#goldGrad)"
+    font-family="'Cormorant Garamond', 'Times New Roman', Georgia, serif"
+    font-size="52" font-style="italic" font-weight="400">&amp;</text>
+
+  <text x="224" y="204" text-anchor="middle" fill="url(#goldGrad)"
+    font-family="'Cormorant Garamond', 'Times New Roman', Georgia, serif"
+    font-size="136" font-weight="400">J</text>
+</svg>
