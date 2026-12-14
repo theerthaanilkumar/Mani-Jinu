@@ -217,8 +217,8 @@ function initCalendarDownload() {
 /* --------------------------------------------------------------------------
    5. Interactive RSVP Options & Google Sheets Integration
    -------------------------------------------------------------------------- */
-// Google Apps Script Web App URL for Sheet Integration (paste your deployed /exec URL):
-const GOOGLE_SCRIPT_URL = '';
+// Google Apps Script Web App URL for Sheet Integration:
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3xs_np5vPsV9tJ9sa2QTy60p7tIEW-yUgsx23y0qhVulbOd98uiLk0N5DA0i0IwlxXw/exec';
 
 function initRsvpForm() {
   const form = document.getElementById('rsvp-form');
