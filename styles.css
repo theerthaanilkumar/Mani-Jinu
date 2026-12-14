@@ -1689,24 +1689,6 @@ body.doors-locked {
   letter-spacing: 0.03em;
 }
 
-.compliments-contact {
-  margin-top: 10px;
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--sage-mid);
-}
-
-.compliments-contact a {
-  color: var(--sage-deep);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.compliments-contact a:hover {
-  text-decoration: underline;
-}
-
 .card-footer {
   margin-top: 24px;
 }
