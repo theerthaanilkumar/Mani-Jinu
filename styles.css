@@ -594,10 +594,10 @@ body.doors-locked {
 
 .scripture-overlay {
   position: absolute;
-  top: 52%;
+  top: 53%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 64%;
+  width: 66%;
   text-align: center;
 }
 
@@ -613,8 +613,8 @@ body.doors-locked {
 .scripture-quote {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.32rem, 4.5vw, 1.58rem);
-  line-height: 1.48;
+  font-size: clamp(1.12rem, 3.8vw, 1.38rem);
+  line-height: 1.45;
   color: var(--sage-deep);
 }
 

@@ -188,7 +188,7 @@ function initCalendarDownload() {
       'DTEND:20270124T080000Z',
       'SUMMARY:Wedding Ceremony of Mani & Jinu',
       "LOCATION:St. Mary's Orthodox Cathedral, Mannookkunnu, Mulakulam (South), Diocese of Kandanad (West)",
-      'DESCRIPTION:"Let all that you do be done in love." — 1 Corinthians 16:14. Wedding Ceremony at 11:30 AM.',
+      'DESCRIPTION:"And now these three remain: faith, hope and love. But the greatest of these is love." — 1 Corinthians 13:13. Wedding Ceremony at 11:30 AM.',
       'END:VEVENT',
       'BEGIN:VEVENT',
       'UID:mani-jinu-reception-20270124@weddingcard',
