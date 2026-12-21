@@ -418,7 +418,7 @@ function initPetalsCanvas() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Gentle Web-Audio Harp Melody (No External Audio File Required)
+   7. Background Wedding Music (MP3 Audio Player)
    -------------------------------------------------------------------------- */
 function initAmbientMusic() {
   const toggleBtn = document.getElementById('sound-toggle');
@@ -426,37 +426,12 @@ function initAmbientMusic() {
   const iconOn = document.getElementById('icon-sound-on');
   if (!toggleBtn) return;
 
-  let audioCtx = null;
+  const audio = new Audio('assets/wedding-music.mp3?v=1');
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.volume = 0.6;
+
   let playing = false;
-  let timerId = null;
-  let stepIndex = 0;
-
-  // Soft F-major / D-minor warm harp arpeggio notes (Hz)
-  const melody = [
-    349.23, 440.0, 523.25, 659.25,
-    587.33, 523.25, 440.0, 392.0,
-    349.23, 440.0, 523.25, 698.46,
-    659.25, 587.33, 523.25, 440.0
-  ];
-
-  const playNote = (freq) => {
-    if (!audioCtx || !playing) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + 2.2);
-  };
 
   const updateIcon = () => {
     toggleBtn.setAttribute('aria-pressed', String(playing));
@@ -464,36 +439,33 @@ function initAmbientMusic() {
     iconOn.classList.toggle('hidden', !playing);
   };
 
+  audio.addEventListener('play', () => {
+    playing = true;
+    updateIcon();
+  });
+
+  audio.addEventListener('pause', () => {
+    playing = false;
+    updateIcon();
+  });
+
   const start = () => {
     if (playing) return;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-
     playing = true;
     updateIcon();
 
-    playNote(melody[stepIndex % melody.length]);
-    stepIndex++;
-
-    timerId = setInterval(() => {
-      playNote(melody[stepIndex % melody.length]);
-      stepIndex++;
-    }, 950);
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        playing = false;
+        updateIcon();
+      });
+    }
   };
 
   const stop = () => {
     playing = false;
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
+    audio.pause();
     updateIcon();
   };
 
