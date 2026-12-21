@@ -426,7 +426,7 @@ function initAmbientMusic() {
   const iconOn = document.getElementById('icon-sound-on');
   if (!toggleBtn) return;
 
-  const audio = new Audio('assets/wedding-music.mp3?v=1');
+  const audio = new Audio('assets/wedding-music.mp3?v=2');
   audio.loop = true;
   audio.preload = 'auto';
   audio.volume = 0.6;
