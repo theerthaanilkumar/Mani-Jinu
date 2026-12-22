@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initDressCodeModal();
   initCalendarDownload();
+  initCountdown();
   initRsvpForm();
   initPetalsCanvas();
   initAmbientMusic();
@@ -212,6 +213,51 @@ function initCalendarDownload() {
     link.remove();
     URL.revokeObjectURL(url);
   });
+}
+
+/* --------------------------------------------------------------------------
+   4b. Live Wedding Countdown (24 January 2027, 11:30 AM IST)
+   -------------------------------------------------------------------------- */
+function initCountdown() {
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minutesEl = document.getElementById('cd-minutes');
+  const secondsEl = document.getElementById('cd-seconds');
+  const statusEl = document.getElementById('cd-status');
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+  const targetTime = new Date('2027-01-24T11:30:00+05:30').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const update = () => {
+    const diff = targetTime - Date.now();
+    if (diff <= 0) {
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+      if (statusEl) statusEl.classList.remove('hidden');
+      return false;
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    daysEl.textContent = pad(days);
+    hoursEl.textContent = pad(hours);
+    minutesEl.textContent = pad(minutes);
+    secondsEl.textContent = pad(seconds);
+    return true;
+  };
+
+  if (update()) {
+    const timer = setInterval(() => {
+      if (!update()) clearInterval(timer);
+    }, 1000);
+  }
 }
 
 /* --------------------------------------------------------------------------
